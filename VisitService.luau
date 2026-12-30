@@ -133,8 +133,6 @@ function VisitService:Flush()
 	self.Flushing = nil
 end
 
--- reading ------------------------------------------------------------------------------------------
-
 function VisitService:_read(key)
 	local kept = self.Cache[key]
 	if kept and os.clock() - kept.At < FRESH then return kept.Value end
